@@ -1,0 +1,14 @@
+{
+  "description": "End-to-end tests for the Liquid Glass New Year 2027 static site",
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "eslint": "^9.0.0"
+  },
+  "name": "liquid-wishes",
+  "private": true,
+  "scripts": {
+    "lint": "eslint src tests",
+    "test": "playwright test",
+    "test:report": "playwright show-report tests/report"
+  }
+}
