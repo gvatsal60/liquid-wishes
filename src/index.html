@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year 2027</title>
+  <meta name="description" content="A liquid glass New Year 2027 greeting with quotes and fireworks.">
+  <meta name="theme-color" content="#0b0820">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <!-- SVG filter: gives glass edges a liquid refraction wobble -->
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <filter id="liquid" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="14s" values="0.008 0.012;0.012 0.008;0.008 0.012" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <span class="blob b3"></span><span class="blob b4"></span>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <main>
+    <p class="eyebrow glass pill" id="greeting">Happy New Year</p>
+
+    <h1 class="year glass-text" aria-label="2027">
+      <span>2</span><span>0</span><span>2</span><span>7</span>
+    </h1>
+
+    <p class="name" id="name" hidden></p>
+
+    <section class="card" id="card" aria-live="polite">
+      <span class="liquid glass" aria-hidden="true"></span>
+      <span class="shine" aria-hidden="true"></span>
+      <blockquote>
+        <p id="quote">&nbsp;</p>
+        <footer id="author"></footer>
+      </blockquote>
+      <div class="controls">
+        <button class="glass pill" id="prev" aria-label="Previous quote">‹</button>
+        <div class="dots" id="dots" role="presentation"></div>
+        <button class="glass pill" id="next" aria-label="Next quote">›</button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="glass pill primary" id="celebrate">✨ Make it sparkle</button>
+      <button class="glass pill" id="share">Share</button>
+    </div>
+    <p class="hint">Tap anywhere for fireworks</p>
+  </main>
+
+  <script src="scripts/script.js"></script>
+</body>
+</html>
